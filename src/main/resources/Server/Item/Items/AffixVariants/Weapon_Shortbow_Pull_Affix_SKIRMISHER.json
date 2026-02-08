@@ -1,0 +1,51 @@
+{
+  "TranslationProperties": {
+    "Name": "Skirmisher's Pull Shortbow",
+    "Description": "server.tooltip.generated.affix.weapon_shortbow_pull_affix_skirmisher"
+  },
+  "Parent": "Weapon_Shortbow_Combat",
+  "Interactions": {
+    "Primary": "Bow_Combat_Shoot_Charging",
+    "Secondary": "Daggers_Bash",
+    "Ability1": {
+      "Interactions": [
+        {
+          "Type": "StatsCondition",
+          "Costs": {
+            "SignatureEnergy": 100
+          },
+          "ValueType": "Percent",
+          "Next": {
+            "Type": "ChangeStat",
+            "Next": "Bow_Pull_Pullshot",
+            "StatModifiers": {
+              "SignatureEnergy": -100
+            },
+            "ValueType": "Percent"
+          }
+        }
+      ],
+      "Tags": {
+        "Attack": [
+          "Melee"
+        ]
+      }
+    }
+  },
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.35
+          }
+        }
+      ]
+    }
+  }
+}

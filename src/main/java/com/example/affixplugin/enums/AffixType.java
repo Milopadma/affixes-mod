@@ -12,6 +12,7 @@ public enum AffixType {
     EXECUTIONER("Executioner", AffixTarget.WEAPON, AffixFamily.SWORD, 3.50f, 1.00f, 0.90f, 1.05f, 1.25f, 8),
     CRACKSHOT("Crackshot", AffixTarget.WEAPON, AffixFamily.BOW, 2.20f, 1.00f, 1.00f, 1.00f, 0.90f, 14),
     SNIPER("Sniper", AffixTarget.WEAPON, AffixFamily.BOW, 4.20f, 1.00f, 0.85f, 1.10f, 1.20f, 6),
+    SKIRMISHER("Skirmisher's", AffixTarget.WEAPON, AffixFamily.BOW, 1.85f, 1.00f, 1.00f, 1.00f, 0.70f, 8),
     PIERCING("Piercing", AffixTarget.WEAPON, AffixFamily.SPEAR, 2.00f, 1.00f, 1.00f, 1.00f, 0.90f, 14),
     IMPALING("Impaling", AffixTarget.WEAPON, AffixFamily.SPEAR, 3.80f, 1.00f, 0.90f, 1.10f, 1.20f, 7),
     ASSASSINS("Assassin's", AffixTarget.WEAPON, AffixFamily.DAGGER, 2.90f, 1.00f, 0.95f, 1.00f, 0.75f, 10),

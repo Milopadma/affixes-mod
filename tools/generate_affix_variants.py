@@ -27,12 +27,14 @@ WEAPON_AFFIXES = [
     "EXECUTIONER",
     "CRACKSHOT",
     "SNIPER",
+    "SKIRMISHER",
     "PIERCING",
     "IMPALING",
     "ASSASSINS",
     "BUTCHERS",
     "ARCANE",
 ]
+WEAPON_AFFIXES_NON_BOW = [affix for affix in WEAPON_AFFIXES if affix != "SKIRMISHER"]
 TOOL_AFFIXES = [
     "RUSTED",
     "SWIFT",
@@ -54,6 +56,7 @@ AFFIX = {
     "EXECUTIONER": ("Executioner", "#FF9F7A", 3.50, 1.0, 0.90, 1.05, 1.25),
     "CRACKSHOT": ("Crackshot", "#8FFFB0", 2.20, 1.0, 1.0, 1.0, 0.90),
     "SNIPER": ("Sniper", "#FFD46B", 4.20, 1.0, 0.85, 1.10, 1.20),
+    "SKIRMISHER": ("Skirmisher's", "#8CF0FF", 1.85, 1.0, 1.00, 1.0, 0.70),
     "PIERCING": ("Piercing", "#8FDBFF", 2.00, 1.0, 1.0, 1.0, 0.90),
     "IMPALING": ("Impaling", "#FFB67A", 3.80, 1.0, 0.90, 1.10, 1.20),
     "ASSASSINS": ("Assassin's", "#D08CFF", 2.90, 1.0, 0.95, 1.0, 0.75),
@@ -145,6 +148,8 @@ def build_tooltip_value(affix: str, target: str) -> str:
     if target == "weapon":
         lines.append(colored_stat("Damage", dmg, lower_is_better=False))
         lines.append(colored_stat("Stamina Drain", stamina, lower_is_better=True))
+        if affix == "SKIRMISHER":
+            lines.append('<color is="#7CFF9E">Secondary: Dash</color>')
     elif target == "tool":
         lines.append(colored_stat("Mining Speed", mine, lower_is_better=False))
         lines.append(colored_stat("Durability", dura, lower_is_better=False))
@@ -266,6 +271,13 @@ def get_weapon_family(base_id: str) -> Optional[str]:
     return None
 
 
+def get_weapon_affixes_for_base(base_id: str) -> list[str]:
+    family = get_weapon_family(base_id)
+    if family in {"shortbow", "crossbow"}:
+        return WEAPON_AFFIXES
+    return WEAPON_AFFIXES_NON_BOW
+
+
 def inject_generic_weapon_stamina_cost_overrides(
     data: dict, base_id: str, multiplier: float
 ) -> None:
@@ -291,6 +303,16 @@ def inject_generic_weapon_stamina_cost_overrides(
                 },
             ]
         }
+
+
+def inject_bow_dash_override(data: dict, base_id: str, affix: str) -> None:
+    if affix != "SKIRMISHER":
+        return
+    if not (base_id.startswith("Weapon_Shortbow_") or base_id.startswith("Weapon_Crossbow_")):
+        return
+    interactions = dict(data.get("Interactions") or {})
+    interactions["Secondary"] = "Daggers_Bash"
+    data["Interactions"] = interactions
 
 
 def resolve_assets_zip() -> Path:
@@ -337,6 +359,16 @@ def main() -> None:
         if base_id not in fallback_templates:
             fallback_templates[base_id] = p
 
+    # Cleanup stale non-bow Skirmisher variants from previous generations.
+    for p in VAR_DIR.glob("*_Affix_SKIRMISHER.json"):
+        stem = p.stem
+        if "_Affix_" not in stem:
+            continue
+        base_id, _ = stem.rsplit("_Affix_", 1)
+        family = get_weapon_family(base_id)
+        if family not in {"shortbow", "crossbow"}:
+            p.unlink()
+
     assets_zip = resolve_assets_zip()
     base_templates = load_base_items_from_assets(assets_zip, base_ids)
 
@@ -354,7 +386,7 @@ def main() -> None:
         if target is None:
             continue
         if target == "weapon":
-            affixes = WEAPON_AFFIXES
+            affixes = get_weapon_affixes_for_base(base_id)
         elif target == "tool":
             affixes = TOOL_AFFIXES
         else:
@@ -381,6 +413,7 @@ def main() -> None:
                 inject_generic_weapon_stamina_cost_overrides(
                     data, base_id, stamina_multiplier
                 )
+                inject_bow_dash_override(data, base_id, affix)
                 if base_id.startswith("Weapon_Daggers_"):
                     inject_daggers_stamina_overrides(data, stamina_multiplier)
 
