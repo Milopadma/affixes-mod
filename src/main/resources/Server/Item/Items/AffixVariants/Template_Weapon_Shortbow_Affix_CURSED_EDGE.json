@@ -354,7 +354,7 @@
             "LocalSoundEventId": "SFX_Bow_T1_Raise_Local"
           },
           "StaminaCost": {
-            "Value": 4,
+            "Value": 5.6,
             "CostType": "Damage"
           },
           "BlockedEffects": {

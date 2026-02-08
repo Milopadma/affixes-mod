@@ -9,5 +9,21 @@
   "Icon": "Icons/ItemsGenerated/Weapon_Shield_Scrap.png",
   "Quality": "Uncommon",
   "ItemLevel": 15,
-  "Scale": 1.2
+  "Scale": 1.2,
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.45
+          }
+        }
+      ]
+    }
+  }
 }

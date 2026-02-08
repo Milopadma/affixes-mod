@@ -113,6 +113,34 @@
           }
         }
       ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.6
+          }
+        }
+      ]
+    },
+    "Thrust_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -4.8
+          }
+        }
+      ]
     }
   }
 }

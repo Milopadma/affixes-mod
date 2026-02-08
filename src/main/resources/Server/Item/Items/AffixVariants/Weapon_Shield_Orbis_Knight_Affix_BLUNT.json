@@ -12,5 +12,21 @@
   "Icon": "Icons/ItemsGenerated/Weapon_Shield_Orbis_Knight.png",
   "Quality": "Common",
   "ItemLevel": 40,
-  "Scale": 1.1
+  "Scale": 1.1,
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.425
+          }
+        }
+      ]
+    }
+  }
 }

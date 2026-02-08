@@ -7,5 +7,35 @@
   "Model": "Items/Weapons/Sword/Cutlass.blockymodel",
   "Texture": "Items/Weapons/Sword/Cutlass_Texture.png",
   "Icon": "Icons/ItemsGenerated/Weapon_Sword_Cutlass.png",
-  "Quality": "Common"
+  "Quality": "Common",
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.8
+          }
+        }
+      ]
+    },
+    "Thrust_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -6.4
+          }
+        }
+      ]
+    }
+  }
 }

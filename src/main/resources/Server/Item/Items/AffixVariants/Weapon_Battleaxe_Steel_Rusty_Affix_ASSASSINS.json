@@ -102,8 +102,36 @@
         {
           "Parent": "Weapon_Battleaxe_Secondary_Guard_Wield",
           "StaminaCost": {
-            "Value": 8.89,
+            "Value": 6.668,
             "CostType": "Damage"
+          }
+        }
+      ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.375
+          }
+        }
+      ]
+    },
+    "Downstrike_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -2.25
           }
         }
       ]

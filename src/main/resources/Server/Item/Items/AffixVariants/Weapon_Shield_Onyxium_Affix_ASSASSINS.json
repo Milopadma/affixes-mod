@@ -8,5 +8,21 @@
   "Texture": "Items/Weapons/Shield/Onyxium_Texture.png",
   "Icon": "Icons/ItemsGenerated/Weapon_Shield_Onyxium.png",
   "Quality": "Common",
-  "ItemLevel": 40
+  "ItemLevel": 40,
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.375
+          }
+        }
+      ]
+    }
+  }
 }

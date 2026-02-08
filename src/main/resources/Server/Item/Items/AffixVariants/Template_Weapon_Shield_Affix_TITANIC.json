@@ -44,7 +44,7 @@
             "LocalSoundEventId": "SFX_Shield_T2_Raise_Local"
           },
           "StaminaCost": {
-            "Value": 12,
+            "Value": 19.2,
             "CostType": "Damage"
           },
           "BlockedEffects": {

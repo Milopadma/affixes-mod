@@ -8,5 +8,35 @@
   "Texture": "Items/Weapons/Battleaxe/Scarab_Texture.png",
   "Icon": "Icons/ItemsGenerated/Weapon_Battleaxe_Scarab.png",
   "Quality": "Common",
-  "ItemLevel": 60
+  "ItemLevel": 60,
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.45
+          }
+        }
+      ]
+    },
+    "Downstrike_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -2.7
+          }
+        }
+      ]
+    }
+  }
 }

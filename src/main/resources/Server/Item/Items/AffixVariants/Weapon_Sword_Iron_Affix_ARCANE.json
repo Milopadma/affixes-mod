@@ -146,8 +146,36 @@
         {
           "Parent": "Weapon_Sword_Secondary_Guard_Wield",
           "StaminaCost": {
-            "Value": 10,
+            "Value": 9.5,
             "CostType": "Damage"
+          }
+        }
+      ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.475
+          }
+        }
+      ]
+    },
+    "Thrust_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -3.8
           }
         }
       ]

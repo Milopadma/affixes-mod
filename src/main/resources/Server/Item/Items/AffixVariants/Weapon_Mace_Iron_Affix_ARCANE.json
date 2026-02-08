@@ -180,8 +180,64 @@
         {
           "Parent": "Weapon_Mace_Secondary_Guard_Wield",
           "StaminaCost": {
-            "Value": 10,
+            "Value": 9.5,
             "CostType": "Damage"
+          }
+        }
+      ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.475
+          }
+        }
+      ]
+    },
+    "Swing_Left_Charged_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -1.9
+          }
+        }
+      ]
+    },
+    "Swing_Right_Charged_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -1.9
+          }
+        }
+      ]
+    },
+    "Swing_Up_Left_Charged_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -1.9
           }
         }
       ]

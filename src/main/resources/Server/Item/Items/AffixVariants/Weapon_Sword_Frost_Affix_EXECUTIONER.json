@@ -30,5 +30,35 @@
       "TargetEntityPart": "PrimaryItem",
       "TargetNodeName": "Handle"
     }
-  ]
+  ],
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.625
+          }
+        }
+      ]
+    },
+    "Thrust_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -5.0
+          }
+        }
+      ]
+    }
+  }
 }

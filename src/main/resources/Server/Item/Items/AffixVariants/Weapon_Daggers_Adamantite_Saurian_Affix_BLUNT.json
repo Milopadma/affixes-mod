@@ -387,8 +387,80 @@
         {
           "Parent": "Weapon_Daggers_Secondary_Guard_Wield",
           "StaminaCost": {
-            "Value": 7,
+            "Value": 5.95,
             "CostType": "Damage"
+          }
+        }
+      ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.425
+          }
+        }
+      ]
+    },
+    "Pounce_Stamina_Cost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -3.4
+          }
+        }
+      ]
+    },
+    "Pounce_StaminaCondition": {
+      "Interactions": [
+        {
+          "Parent": "Weapon_Daggers_Primary_Pounce_StaminaCondition",
+          "Costs": {
+            "Stamina": 0.085
+          }
+        }
+      ]
+    },
+    "Guard_Bash": {
+      "Type": "Serial",
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -1.7
+          },
+          "Effects": {
+            "ItemAnimationId": "GuardBash",
+            "WorldSoundEventId": "SFX_Light_Melee_T1_Shove",
+            "LocalSoundEventId": "SFX_Sword_T1_Shove_Local"
+          },
+          "RunTime": 0.167,
+          "Next": {
+            "Type": "ChangeStat",
+            "Behaviour": "Set",
+            "StatModifiers": {
+              "StaminaRegenDelay": -1.5
+            },
+            "Next": {
+              "Type": "Replace",
+              "Var": "Guard_Bash_Selector",
+              "DefaultOk": true,
+              "DefaultValue": {
+                "Interactions": [
+                  "Weapon_Daggers_Secondary_Guard_Bash_Selector"
+                ]
+              }
+            }
           }
         }
       ]

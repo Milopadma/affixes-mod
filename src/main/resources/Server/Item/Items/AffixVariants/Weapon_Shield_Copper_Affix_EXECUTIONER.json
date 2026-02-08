@@ -47,7 +47,7 @@
             "LocalSoundEventId": "SFX_Shield_T1_Raise_Local"
           },
           "StaminaCost": {
-            "Value": 12.44,
+            "Value": 15.55,
             "CostType": "Damage"
           },
           "BlockedEffects": {
@@ -79,6 +79,20 @@
           "DamageEffects": {
             "WorldSoundEventId": "SFX_Shield_T1_Impact",
             "LocalSoundEventId": "SFX_Shield_T1_Impact"
+          }
+        }
+      ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.625
           }
         }
       ]

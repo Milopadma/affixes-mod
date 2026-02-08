@@ -211,6 +211,20 @@
           }
         }
       ]
+    },
+    "Staff_Cast_Summon_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -4.75
+          }
+        }
+      ]
     }
   },
   "Weapon": {

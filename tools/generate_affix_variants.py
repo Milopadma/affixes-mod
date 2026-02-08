@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 import json
+import os
+import zipfile
 from pathlib import Path
+from typing import Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,6 +12,11 @@ LANG_FILES = [
     ROOT / "src/main/resources/Server/Languages/en-US/affix_tooltips.lang",
     ROOT / "src/main/resources/Server/Languages/en-US/server.lang",
 ]
+DEFAULT_ASSETS_ZIP = Path(
+    os.path.expanduser(
+        "~/Library/Application Support/Hytale/install/release/package/game/latest/Assets.zip"
+    )
+)
 
 WEAPON_AFFIXES = [
     "BLUNT",
@@ -79,6 +87,33 @@ LEGACY_AFFIX_TARGET = {
     "WARPED": "armor",
 }
 
+WEAPON_STAMINA_VAR_BASE_COSTS = {
+    "Guard_Start_StaminaCost": -0.5,
+    "Pounce_Stamina_Cost": -4.0,
+    "Thrust_StaminaCost": -4.0,
+    "Downstrike_StaminaCost": -3.0,
+    "Swing_Left_Charged_StaminaCost": -2.0,
+    "Swing_Right_Charged_StaminaCost": -2.0,
+    "Swing_Up_Left_Charged_StaminaCost": -2.0,
+    "Staff_Cast_Summon_StaminaCost": -5.0,
+}
+
+WEAPON_FAMILY_STAMINA_VARS = {
+    "daggers": ["Guard_Start_StaminaCost", "Pounce_Stamina_Cost"],
+    "sword": ["Guard_Start_StaminaCost", "Thrust_StaminaCost"],
+    "battleaxe": ["Guard_Start_StaminaCost", "Downstrike_StaminaCost"],
+    "mace": [
+        "Guard_Start_StaminaCost",
+        "Swing_Left_Charged_StaminaCost",
+        "Swing_Right_Charged_StaminaCost",
+        "Swing_Up_Left_Charged_StaminaCost",
+    ],
+    "staff": ["Staff_Cast_Summon_StaminaCost"],
+    "shortbow": ["Guard_Start_StaminaCost"],
+    "crossbow": ["Guard_Start_StaminaCost"],
+    "shield": ["Guard_Start_StaminaCost"],
+}
+
 
 def pct(mult: float) -> str:
     value = int(round((mult - 1.0) * 100.0))
@@ -124,24 +159,200 @@ def build_name_value(base_id: str, affix: str) -> str:
     return f"{display} {pretty_base_name(base_id)}"
 
 
+def classify_target(base_id: str, base_item: dict) -> Optional[str]:
+    if "Weapon" in base_item:
+        return "weapon"
+    if "Tool" in base_item:
+        return "tool"
+    if "Armor" in base_item:
+        return "armor"
+    if base_id.startswith("Weapon_"):
+        return "weapon"
+    if base_id.startswith("Tool_"):
+        return "tool"
+    if base_id.startswith("Armor_"):
+        return "armor"
+    return None
+
+
+def apply_stamina_multiplier(node, multiplier: float) -> None:
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == "StaminaCost" and isinstance(value, dict):
+                current = value.get("Value")
+                if isinstance(current, (int, float)):
+                    value["Value"] = round(float(current) * multiplier, 3)
+            apply_stamina_multiplier(value, multiplier)
+    elif isinstance(node, list):
+        for item in node:
+            apply_stamina_multiplier(item, multiplier)
+
+
+def inject_daggers_stamina_overrides(data: dict, multiplier: float) -> None:
+    interaction_vars = data.setdefault("InteractionVars", {})
+    interaction_vars["Pounce_StaminaCondition"] = {
+        "Interactions": [
+            {
+                "Parent": "Weapon_Daggers_Primary_Pounce_StaminaCondition",
+                "Costs": {"Stamina": round(0.1 * multiplier, 3)},
+            }
+        ]
+    }
+    interaction_vars["Pounce_Stamina_Cost"] = {
+        "Interactions": [
+            {"Type": "ApplyEffect", "EffectId": "Stamina_Broken_Immune"},
+            {
+                "Type": "ChangeStat",
+                "StatModifiers": {"Stamina": round(-4.0 * multiplier, 3)},
+            },
+        ]
+    }
+    interaction_vars["Guard_Start_StaminaCost"] = {
+        "Interactions": [
+            {
+                "Type": "ChangeStat",
+                "StatModifiers": {"Stamina": round(-0.5 * multiplier, 3)},
+            }
+        ]
+    }
+    interaction_vars["Guard_Bash"] = {
+        "Type": "Serial",
+        "Interactions": [
+            {"Type": "ApplyEffect", "EffectId": "Stamina_Broken_Immune"},
+            {
+                "Type": "ChangeStat",
+                "StatModifiers": {"Stamina": round(-2.0 * multiplier, 3)},
+                "Effects": {
+                    "ItemAnimationId": "GuardBash",
+                    "WorldSoundEventId": "SFX_Light_Melee_T1_Shove",
+                    "LocalSoundEventId": "SFX_Sword_T1_Shove_Local",
+                },
+                "RunTime": 0.167,
+                "Next": {
+                    "Type": "ChangeStat",
+                    "Behaviour": "Set",
+                    "StatModifiers": {"StaminaRegenDelay": -1.5},
+                    "Next": {
+                        "Type": "Replace",
+                        "Var": "Guard_Bash_Selector",
+                        "DefaultOk": True,
+                        "DefaultValue": {
+                            "Interactions": ["Weapon_Daggers_Secondary_Guard_Bash_Selector"]
+                        },
+                    },
+                },
+            },
+        ],
+    }
+
+
+def get_weapon_family(base_id: str) -> Optional[str]:
+    if base_id.startswith("Weapon_Daggers_"):
+        return "daggers"
+    if base_id.startswith("Weapon_Sword_") or base_id.startswith("Weapon_Longsword_"):
+        return "sword"
+    if base_id.startswith("Weapon_Battleaxe_"):
+        return "battleaxe"
+    if base_id.startswith("Weapon_Mace_"):
+        return "mace"
+    if base_id.startswith("Weapon_Staff_"):
+        return "staff"
+    if base_id.startswith("Weapon_Shortbow_"):
+        return "shortbow"
+    if base_id.startswith("Weapon_Crossbow_"):
+        return "crossbow"
+    if base_id.startswith("Weapon_Shield_"):
+        return "shield"
+    return None
+
+
+def inject_generic_weapon_stamina_cost_overrides(
+    data: dict, base_id: str, multiplier: float
+) -> None:
+    family = get_weapon_family(base_id)
+    if family is None:
+        return
+    vars_to_inject = WEAPON_FAMILY_STAMINA_VARS.get(family, [])
+    interaction_vars = data.setdefault("InteractionVars", {})
+    for var_name in vars_to_inject:
+        if var_name in interaction_vars:
+            continue
+        base_cost = WEAPON_STAMINA_VAR_BASE_COSTS.get(var_name)
+        if base_cost is None:
+            continue
+        interaction_vars[var_name] = {
+            "Interactions": [
+                {"Type": "ApplyEffect", "EffectId": "Stamina_Broken_Immune"},
+                {
+                    "Type": "ChangeStat",
+                    "StatModifiers": {
+                        "Stamina": round(float(base_cost) * float(multiplier), 3)
+                    },
+                },
+            ]
+        }
+
+
+def resolve_assets_zip() -> Path:
+    env_path = os.getenv("HYTALE_ASSETS_ZIP")
+    if env_path:
+        p = Path(env_path)
+        if p.exists():
+            return p
+    if DEFAULT_ASSETS_ZIP.exists():
+        return DEFAULT_ASSETS_ZIP
+    raise FileNotFoundError(
+        "Assets.zip not found. Set HYTALE_ASSETS_ZIP or install Hytale assets."
+    )
+
+
+def load_base_items_from_assets(assets_zip: Path, base_ids: set[str]) -> dict[str, dict]:
+    by_base: dict[str, dict] = {}
+    wanted = {f"{base}.json" for base in base_ids}
+    with zipfile.ZipFile(assets_zip) as zf:
+        for name in zf.namelist():
+            if not name.startswith("Server/Item/Items/") or not name.endswith(".json"):
+                continue
+            filename = name.split("/")[-1]
+            if filename not in wanted:
+                continue
+            base_id = filename[:-5]
+            if base_id in by_base:
+                continue
+            by_base[base_id] = json.loads(zf.read(name).decode("utf-8"))
+    return by_base
+
+
 def main() -> None:
-    base_info = {}
+    base_ids = set()
+    fallback_templates = {}
     for p in VAR_DIR.glob("*.json"):
         stem = p.stem
         if "_Affix_" not in stem:
             continue
-        base_id, affix = stem.rsplit("_Affix_", 1)
-        info = base_info.setdefault(base_id, {"template": p, "target": None})
-        if info["target"] is None and affix in LEGACY_AFFIX_TARGET:
-            info["target"] = LEGACY_AFFIX_TARGET[affix]
+        base_id, _affix = stem.rsplit("_Affix_", 1)
+        if base_id.startswith("Weapon_Arrow_"):
+            continue
+        base_ids.add(base_id)
+        if base_id not in fallback_templates:
+            fallback_templates[base_id] = p
+
+    assets_zip = resolve_assets_zip()
+    base_templates = load_base_items_from_assets(assets_zip, base_ids)
 
     entries = {}
-    for base_id, info in base_info.items():
-        target = info["target"]
+    for base_id in sorted(base_ids):
+        template = base_templates.get(base_id)
+        if template is None:
+            fallback = fallback_templates.get(base_id)
+            if fallback is not None:
+                template = json.loads(fallback.read_text(encoding="utf-8"))
+        if template is None:
+            # Keep generation resilient if a base cannot be found in Assets.zip.
+            continue
+        target = classify_target(base_id, template)
         if target is None:
             continue
-
-        template = json.loads(info["template"].read_text(encoding="utf-8"))
         if target == "weapon":
             affixes = WEAPON_AFFIXES
         elif target == "tool":
@@ -157,10 +368,22 @@ def main() -> None:
             name_value = build_name_value(base_id, affix)
 
             data = dict(template)
+            # Deep copy via JSON round-trip to avoid mutating the shared template.
+            data = json.loads(json.dumps(data))
             translation = dict(data.get("TranslationProperties") or {})
             translation["Description"] = desc_key
             translation["Name"] = name_value
             data["TranslationProperties"] = translation
+
+            if target == "weapon":
+                stamina_multiplier = AFFIX[affix][6]
+                apply_stamina_multiplier(data, stamina_multiplier)
+                inject_generic_weapon_stamina_cost_overrides(
+                    data, base_id, stamina_multiplier
+                )
+                if base_id.startswith("Weapon_Daggers_"):
+                    inject_daggers_stamina_overrides(data, stamina_multiplier)
+
             variant_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
             tooltip_value = build_tooltip_value(affix, target)

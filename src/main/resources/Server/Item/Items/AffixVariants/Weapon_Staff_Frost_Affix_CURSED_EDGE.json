@@ -49,7 +49,21 @@
     "Spear_Swing_Left_Damage": "Spear_Swing_Left_Damage",
     "Spear_Swing_Right_Damage": "Spear_Swing_Right_Damage",
     "Spear_Swing_Left_Effect": "Spear_Swing_Left_Effect",
-    "Spear_Swing_Right_Effect": "Spear_Swing_Right_Effect"
+    "Spear_Swing_Right_Effect": "Spear_Swing_Right_Effect",
+    "Staff_Cast_Summon_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -7.0
+          }
+        }
+      ]
+    }
   },
   "IconProperties": {
     "Scale": 0.27,

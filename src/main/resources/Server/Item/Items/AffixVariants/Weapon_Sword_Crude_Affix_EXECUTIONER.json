@@ -204,11 +204,39 @@
             "LocalSoundEventId": "SFX_Sword_T1_Block_Local"
           },
           "StaminaCost": {
-            "Value": 5.56,
+            "Value": 6.95,
             "CostType": "Damage"
           },
           "BlockedEffects": {
             "WorldSoundEventId": "SFX_Light_Melee_T1_Guard_Hit"
+          }
+        }
+      ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.625
+          }
+        }
+      ]
+    },
+    "Thrust_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -5.0
           }
         }
       ]

@@ -268,7 +268,7 @@
             "LocalSoundEventId": "SFX_Hand_Crossbow_T1_Raise_Local"
           },
           "StaminaCost": {
-            "Value": 7,
+            "Value": 8.4,
             "CostType": "Damage"
           },
           "BlockedEffects": {

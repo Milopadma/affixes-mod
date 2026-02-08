@@ -177,8 +177,36 @@
             "LocalSoundEventId": "SFX_Battleaxe_T1_Raise_Local"
           },
           "StaminaCost": {
-            "Value": 5.56,
+            "Value": 4.726,
             "CostType": "Damage"
+          }
+        }
+      ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.425
+          }
+        }
+      ]
+    },
+    "Downstrike_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -2.55
           }
         }
       ]

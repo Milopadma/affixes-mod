@@ -162,8 +162,22 @@
         {
           "Parent": "Weapon_Shortbow_Secondary_Guard_Wield",
           "StaminaCost": {
-            "Value": 15.56,
+            "Value": 19.45,
             "CostType": "Damage"
+          }
+        }
+      ]
+    },
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.625
           }
         }
       ]

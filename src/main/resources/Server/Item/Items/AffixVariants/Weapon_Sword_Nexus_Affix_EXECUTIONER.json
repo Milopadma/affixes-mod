@@ -8,5 +8,35 @@
   "Model": "Items/Weapons/Sword/Nexus.blockymodel",
   "Icon": "Icons/ItemsGenerated/Weapon_Sword_Nexus.png",
   "Quality": "Common",
-  "ItemLevel": 30
+  "ItemLevel": 30,
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.625
+          }
+        }
+      ]
+    },
+    "Thrust_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -5.0
+          }
+        }
+      ]
+    }
+  }
 }

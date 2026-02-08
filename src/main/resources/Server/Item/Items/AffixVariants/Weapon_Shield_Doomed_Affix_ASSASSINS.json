@@ -9,5 +9,21 @@
   "Icon": "Icons/ItemsGenerated/Weapon_Shield_Doomed.png",
   "Quality": "Rare",
   "ItemLevel": 35,
-  "Scale": 1.2
+  "Scale": 1.2,
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.375
+          }
+        }
+      ]
+    }
+  }
 }

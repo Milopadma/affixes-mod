@@ -8,5 +8,35 @@
   "Texture": "Items/Weapons/Sword/Silversteel_Texture.png",
   "Icon": "Icons/ItemsGenerated/Weapon_Sword_Silversteel.png",
   "Quality": "Common",
-  "ItemLevel": 45
+  "ItemLevel": 45,
+  "InteractionVars": {
+    "Guard_Start_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -0.425
+          }
+        }
+      ]
+    },
+    "Thrust_StaminaCost": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "Stamina_Broken_Immune"
+        },
+        {
+          "Type": "ChangeStat",
+          "StatModifiers": {
+            "Stamina": -3.4
+          }
+        }
+      ]
+    }
+  }
 }
