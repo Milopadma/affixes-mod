@@ -89,7 +89,7 @@ public class AffixCraftingSystem extends EntityEventSystem<EntityStore, CraftRec
             }
 
             int remaining = remainingByItemId.getOrDefault(stack.getItemId(), 0);
-            if (remaining <= 0 || hasAffix(stack) || !isEligibleItem(stack)) {
+            if (remaining <= 0 || AffixService.hasAffix(stack) || !AffixService.isEligible(stack)) {
                 return;
             }
 
@@ -106,13 +106,5 @@ public class AffixCraftingSystem extends EntityEventSystem<EntityStore, CraftRec
         String itemName = AffixService.resolveItemName(stack);
         return "[Affix] Crafted " + affix.getDisplayPrefix() + " " + itemName
             + " (" + AffixService.describePrimaryStat(stack, affix) + ")";
-    }
-
-    private boolean hasAffix(ItemStack stack) {
-        return AffixService.hasAffix(stack);
-    }
-
-    private boolean isEligibleItem(ItemStack stack) {
-        return AffixService.isEligible(stack);
     }
 }

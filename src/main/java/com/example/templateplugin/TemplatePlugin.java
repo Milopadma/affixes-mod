@@ -75,14 +75,11 @@ public class TemplatePlugin extends JavaPlugin {
      * Register your commands here.
      */
     private void registerEvents() {
-
     }
 
     /**
      * Register your commands here.
      */
     private void registerCommands() {
-
     }
-
 }

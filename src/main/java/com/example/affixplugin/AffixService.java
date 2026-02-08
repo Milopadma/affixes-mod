@@ -132,19 +132,19 @@ public final class AffixService {
 
         String normalized = itemId.toLowerCase();
         if (target == AffixTarget.WEAPON) {
-            if (normalized.contains("sword") || normalized.contains("longsword") || normalized.contains("katana")) {
+            if (containsAny(normalized, "sword", "longsword", "katana")) {
                 return AffixFamily.SWORD;
             }
-            if (normalized.contains("bow") || normalized.contains("crossbow")) {
+            if (containsAny(normalized, "bow", "crossbow")) {
                 return AffixFamily.BOW;
             }
             if (normalized.contains("spear")) {
                 return AffixFamily.SPEAR;
             }
-            if (normalized.contains("dagger") || normalized.contains("daggers") || normalized.contains("kunai")) {
+            if (containsAny(normalized, "dagger", "daggers", "kunai")) {
                 return AffixFamily.DAGGER;
             }
-            if (normalized.contains("battleaxe") || normalized.contains("weapon_axe") || normalized.contains("axe_")) {
+            if (containsAny(normalized, "battleaxe", "weapon_axe", "axe_")) {
                 return AffixFamily.AXE_WEAPON;
             }
             if (normalized.contains("staff")) {
@@ -166,5 +166,14 @@ public final class AffixService {
         }
 
         return AffixFamily.ANY;
+    }
+
+    private static boolean containsAny(String value, String... needles) {
+        for (String needle : needles) {
+            if (value.contains(needle)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

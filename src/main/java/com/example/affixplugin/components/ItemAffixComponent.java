@@ -95,13 +95,13 @@ public class ItemAffixComponent implements Component<EntityStore> {
     @Override
     public ItemAffixComponent clone() {
         ItemAffixComponent copy = new ItemAffixComponent();
-        copy.affixType = this.affixType;
-        copy.damageMultiplier = this.damageMultiplier;
-        copy.miningSpeedMultiplier = this.miningSpeedMultiplier;
-        copy.durabilityMultiplier = this.durabilityMultiplier;
-        copy.damageTakenMultiplier = this.damageTakenMultiplier;
-        copy.staminaDrainMultiplier = this.staminaDrainMultiplier;
-        copy.appliedTimestamp = this.appliedTimestamp;
+        copy.affixType = affixType;
+        copy.damageMultiplier = damageMultiplier;
+        copy.miningSpeedMultiplier = miningSpeedMultiplier;
+        copy.durabilityMultiplier = durabilityMultiplier;
+        copy.damageTakenMultiplier = damageTakenMultiplier;
+        copy.staminaDrainMultiplier = staminaDrainMultiplier;
+        copy.appliedTimestamp = appliedTimestamp;
         return copy;
     }
 }

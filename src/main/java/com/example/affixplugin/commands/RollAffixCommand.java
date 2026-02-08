@@ -57,15 +57,20 @@ public class RollAffixCommand extends CommandBase {
 
         String action = rerolled ? "Rerolled" : "Applied";
         String itemName = AffixService.resolveItemName(updated);
-        String descriptionKey = updated.getItem() != null && updated.getItem().getTranslationProperties() != null
-            ? updated.getItem().getTranslationProperties().getDescription()
-            : "null";
+        String descriptionKey = resolveDescriptionKey(updated);
         ctx.sendMessage(Message.raw(
             "[Affix] " + action + " " + affix.getDisplayPrefix() + " on " + itemName
                 + " (" + AffixService.describePrimaryStat(updated, affix) + ")"
                 + " [id=" + updated.getItemId() + "]"
                 + " [descKey=" + descriptionKey + "]"
         ));
+    }
+
+    private String resolveDescriptionKey(ItemStack stack) {
+        if (stack.getItem() == null || stack.getItem().getTranslationProperties() == null) {
+            return "null";
+        }
+        return stack.getItem().getTranslationProperties().getDescription();
     }
 
     private HeldSlot resolveHeldSlot(Inventory inventory) {

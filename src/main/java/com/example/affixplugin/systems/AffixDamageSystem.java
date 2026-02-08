@@ -28,24 +28,7 @@ public class AffixDamageSystem extends DamageEventSystem {
         CommandBuffer<EntityStore> commandBuffer,
         Damage damage
     ) {
-        Damage.Source source = damage.getSource();
-        if (source instanceof Damage.EntitySource entitySource) {
-            Player attacker = store.getComponent(entitySource.getRef(), Player.getComponentType());
-            if (attacker != null) {
-                Inventory inventory = attacker.getInventory();
-                if (inventory != null) {
-                    ItemStack inHand = inventory.getItemInHand();
-                    if (inHand != null && !inHand.isEmpty() && AffixService.isEligible(inHand)) {
-                        ItemAffixComponent affixData = AffixService.getAffixData(inHand);
-                        if (affixData != null) {
-                            float currentAmount = damage.getAmount();
-                            damage.setAmount(currentAmount * affixData.getDamageMultiplier());
-                            damage.putMetaObject(Damage.STAMINA_DRAIN_MULTIPLIER, affixData.getStaminaDrainMultiplier());
-                        }
-                    }
-                }
-            }
-        }
+        applyAttackerAffixDamage(store, damage);
 
         Player victim = chunk.getComponent(index, Player.getComponentType());
         if (victim == null) {
@@ -59,6 +42,36 @@ public class AffixDamageSystem extends DamageEventSystem {
         if (damageTakenMultiplier != 1.0f) {
             damage.setAmount(damage.getAmount() * damageTakenMultiplier);
         }
+    }
+
+    private void applyAttackerAffixDamage(Store<EntityStore> store, Damage damage) {
+        Damage.Source source = damage.getSource();
+        if (!(source instanceof Damage.EntitySource entitySource)) {
+            return;
+        }
+
+        Player attacker = store.getComponent(entitySource.getRef(), Player.getComponentType());
+        if (attacker == null) {
+            return;
+        }
+
+        Inventory inventory = attacker.getInventory();
+        if (inventory == null) {
+            return;
+        }
+
+        ItemStack inHand = inventory.getItemInHand();
+        if (inHand == null || inHand.isEmpty() || !AffixService.isEligible(inHand)) {
+            return;
+        }
+
+        ItemAffixComponent affixData = AffixService.getAffixData(inHand);
+        if (affixData == null) {
+            return;
+        }
+
+        damage.setAmount(damage.getAmount() * affixData.getDamageMultiplier());
+        damage.putMetaObject(Damage.STAMINA_DRAIN_MULTIPLIER, affixData.getStaminaDrainMultiplier());
     }
 
     private float getArmorDamageTakenMultiplier(ItemContainer armorContainer) {

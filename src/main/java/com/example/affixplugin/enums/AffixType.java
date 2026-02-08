@@ -1,5 +1,7 @@
 package com.example.affixplugin.enums;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public enum AffixType {
@@ -101,11 +103,10 @@ public enum AffixType {
     }
 
     public static AffixType roll(AffixTarget target, AffixFamily family) {
+        List<AffixType> eligibleAffixes = getEligibleAffixes(target, family);
         int totalWeight = 0;
-        for (AffixType affixType : values()) {
-            if (affixType.target == target && matchesFamily(affixType.family, family)) {
-                totalWeight += affixType.rarityWeight;
-            }
+        for (AffixType affixType : eligibleAffixes) {
+            totalWeight += affixType.rarityWeight;
         }
 
         if (totalWeight <= 0) {
@@ -114,22 +115,24 @@ public enum AffixType {
 
         int roll = ThreadLocalRandom.current().nextInt(totalWeight);
         int cumulative = 0;
-        for (AffixType affixType : values()) {
-            if (affixType.target != target || !matchesFamily(affixType.family, family)) {
-                continue;
-            }
+        for (AffixType affixType : eligibleAffixes) {
             cumulative += affixType.rarityWeight;
             if (roll < cumulative) {
                 return affixType;
             }
         }
 
+        return eligibleAffixes.get(0);
+    }
+
+    private static List<AffixType> getEligibleAffixes(AffixTarget target, AffixFamily requestedFamily) {
+        List<AffixType> eligible = new ArrayList<>();
         for (AffixType affixType : values()) {
-            if (affixType.target == target && matchesFamily(affixType.family, family)) {
-                return affixType;
+            if (affixType.target == target && matchesFamily(affixType.family, requestedFamily)) {
+                eligible.add(affixType);
             }
         }
-        throw new IllegalStateException("No affixes configured for target " + target);
+        return eligible;
     }
 
     private static boolean matchesFamily(AffixFamily affixFamily, AffixFamily requestedFamily) {
