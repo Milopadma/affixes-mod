@@ -1,0 +1,12 @@
+{
+  "Parent": "Template_Weapon_Battleaxe",
+  "TranslationProperties": {
+    "Name": "Assassin's Scarab Battleaxe",
+    "Description": "server.tooltip.generated.affix.weapon_battleaxe_scarab_affix_assassins"
+  },
+  "Model": "Items/Weapons/Battleaxe/Scarab.blockymodel",
+  "Texture": "Items/Weapons/Battleaxe/Scarab_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Battleaxe_Scarab.png",
+  "Quality": "Common",
+  "ItemLevel": 60
+}

@@ -1,0 +1,49 @@
+{
+  "TranslationProperties": {
+    "Name": "Delver's Thorium Hoe",
+    "Description": "server.tooltip.generated.affix.tool_hoe_thorium_affix_delvers"
+  },
+  "Parent": "Tool_Hoe_Crude",
+  "Icon": "Icons/ItemsGenerated/Tool_Hoe_Thorium.png",
+  "Quality": "Rare",
+  "MaxStack": 1,
+  "ItemLevel": 4,
+  "Model": "Items/Tools/Hoe/Thorium.blockymodel",
+  "Texture": "Items/Tools/Hoe/Thorium_Texture.png",
+  "Recipe": {
+    "TimeSeconds": 2.5,
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Ingredient_Bar_Thorium",
+        "Quantity": 3
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Categories": [
+          "Farming"
+        ],
+        "Id": "Farmingbench",
+        "RequiredTierLevel": 6
+      }
+    ]
+  },
+  "MaxDurability": 400,
+  "IconProperties": {
+    "Scale": 0.45,
+    "Rotation": [
+      45,
+      300,
+      0
+    ],
+    "Translation": [
+      28.2,
+      -25.2
+    ]
+  }
+}

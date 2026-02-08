@@ -1,0 +1,13 @@
+{
+  "Parent": "Template_Weapon_Shield",
+  "TranslationProperties": {
+    "Name": "Butcher's Doomed Shield",
+    "Description": "server.tooltip.generated.affix.weapon_shield_doomed_affix_butchers"
+  },
+  "Model": "NPC/Intelligent/Outlander/Models/Weapons/Shield/Doomed.blockymodel",
+  "Texture": "NPC/Intelligent/Outlander/Models/Weapons/Shield/Doomed_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Shield_Doomed.png",
+  "Quality": "Rare",
+  "ItemLevel": 35,
+  "Scale": 1.2
+}

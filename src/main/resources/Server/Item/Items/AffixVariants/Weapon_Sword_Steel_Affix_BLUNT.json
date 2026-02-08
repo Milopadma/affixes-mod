@@ -1,0 +1,12 @@
+{
+  "Parent": "Template_Weapon_Sword",
+  "TranslationProperties": {
+    "Name": "Blunt Steel Sword",
+    "Description": "server.tooltip.generated.affix.weapon_sword_steel_affix_blunt"
+  },
+  "Model": "Items/Weapons/Sword/Steel.blockymodel",
+  "Texture": "Items/Weapons/Sword/Steel_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Sword_Steel.png",
+  "Quality": "Uncommon",
+  "ItemLevel": 30
+}

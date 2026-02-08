@@ -1,0 +1,12 @@
+{
+  "Parent": "Template_Weapon_Shield",
+  "TranslationProperties": {
+    "Name": "Crackshot Praetorian Shield",
+    "Description": "server.tooltip.generated.affix.weapon_shield_praetorian_affix_crackshot"
+  },
+  "Model": "NPC/Undead/Skeleton_Giant/Models/Weapons/Shield/Praetorian.blockymodel",
+  "Texture": "NPC/Undead/Skeleton_Giant/Models/Weapons/Shield/Praetorian_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Shield_Praetorian.png",
+  "Quality": "Common",
+  "ItemLevel": 40
+}

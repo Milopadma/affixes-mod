@@ -1,0 +1,12 @@
+{
+  "Parent": "Template_Weapon_Sword",
+  "TranslationProperties": {
+    "Name": "Impaling Silversteel Sword",
+    "Description": "server.tooltip.generated.affix.weapon_sword_silversteel_affix_impaling"
+  },
+  "Model": "Items/Weapons/Sword/Silversteel.blockymodel",
+  "Texture": "Items/Weapons/Sword/Silversteel_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Sword_Silversteel.png",
+  "Quality": "Common",
+  "ItemLevel": 45
+}

@@ -1,0 +1,16 @@
+{
+  "Parent": "Template_Weapon_Shield",
+  "TranslationProperties": {
+    "Name": "Crackshot Orbis Incandescent Shield",
+    "Description": "server.tooltip.generated.affix.weapon_shield_orbis_incandescent_affix_crackshot"
+  },
+  "Model": "Items/Weapons/Shield/Orbis_Knight.blockymodel",
+  "Texture": "Items/Weapons/Shield/Orbis_Incandescent_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Shield_Orbis_Incandescent.png",
+  "Quality": "Common",
+  "ItemLevel": 40,
+  "Light": {
+    "Radius": 1,
+    "Color": "#521"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "Parent": "Template_Weapon_Sword",
+  "TranslationProperties": {
+    "Name": "Sharp Cutlass Sword",
+    "Description": "server.tooltip.generated.affix.weapon_sword_cutlass_affix_sharp"
+  },
+  "Model": "Items/Weapons/Sword/Cutlass.blockymodel",
+  "Texture": "Items/Weapons/Sword/Cutlass_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Sword_Cutlass.png",
+  "Quality": "Common"
+}

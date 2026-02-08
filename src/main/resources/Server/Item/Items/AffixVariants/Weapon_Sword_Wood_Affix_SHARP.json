@@ -1,0 +1,12 @@
+{
+  "Parent": "Template_Weapon_Sword",
+  "TranslationProperties": {
+    "Name": "Sharp Wood Sword",
+    "Description": "server.tooltip.generated.affix.weapon_sword_wood_affix_sharp"
+  },
+  "Model": "Items/Weapons/Sword/Wood.blockymodel",
+  "Texture": "Items/Weapons/Sword/Wood_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Sword_Wood.png",
+  "Quality": "Common",
+  "ItemLevel": 10
+}

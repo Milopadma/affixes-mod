@@ -1,0 +1,20 @@
+{
+  "TranslationProperties": {
+    "Name": "Miner's Tool Map",
+    "Description": "server.tooltip.generated.affix.tool_map_affix_miners"
+  },
+  "Model": "Items/Consumables/Scrolls/Map.blockymodel",
+  "Texture": "Items/Consumables/Scrolls/Map_Wood.png",
+  "Icon": "Icons/ItemsGenerated/Tool_Map.png",
+  "PlayerAnimationsId": "Block",
+  "Categories": [
+    "Tool"
+  ],
+  "Tags": {
+    "Type": [
+      "Tool"
+    ]
+  },
+  "Tool": {},
+  "ItemSoundSetId": "ISS_Weapons_Wood"
+}

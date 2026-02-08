@@ -1,0 +1,12 @@
+{
+  "Parent": "Template_Weapon_Mace",
+  "TranslationProperties": {
+    "Name": "Butcher's Prisma Mace",
+    "Description": "server.tooltip.generated.affix.weapon_mace_prisma_affix_butchers"
+  },
+  "Model": "Items/Weapons/Mace/Prisma.blockymodel",
+  "Texture": "Items/Weapons/Mace/Prisma_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Mace_Prisma.png",
+  "Quality": "Common",
+  "ItemLevel": 50
+}

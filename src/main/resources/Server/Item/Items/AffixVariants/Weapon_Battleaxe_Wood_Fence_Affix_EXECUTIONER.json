@@ -1,0 +1,12 @@
+{
+  "Parent": "Template_Weapon_Battleaxe",
+  "TranslationProperties": {
+    "Name": "Executioner Wood Fence Battleaxe",
+    "Description": "server.tooltip.generated.affix.weapon_battleaxe_wood_fence_affix_executioner"
+  },
+  "Model": "NPC/Undead/Zombie_Aberrant/Models/Weapons/Battleaxe/Wood_Fence.blockymodel",
+  "Texture": "NPC/Undead/Zombie_Aberrant/Models/Weapons/Battleaxe/Wood_Fence_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Battleaxe_Wood_Fence.png",
+  "Quality": "Common",
+  "ItemLevel": 60
+}

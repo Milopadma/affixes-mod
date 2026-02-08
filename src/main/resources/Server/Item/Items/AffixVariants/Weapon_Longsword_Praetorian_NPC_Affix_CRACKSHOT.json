@@ -1,0 +1,20 @@
+{
+  "TranslationProperties": {
+    "Name": "Crackshot Praetorian NPC Longsword",
+    "Description": "server.tooltip.generated.affix.weapon_longsword_praetorian_npc_affix_crackshot"
+  },
+  "Parent": "Weapon_Longsword_Praetorian",
+  "PlayerAnimationsId": "Sword",
+  "Utility": {
+    "Compatible": true
+  },
+  "Quality": "Developer",
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ],
+    "Family": [
+      "Longsword"
+    ]
+  }
+}

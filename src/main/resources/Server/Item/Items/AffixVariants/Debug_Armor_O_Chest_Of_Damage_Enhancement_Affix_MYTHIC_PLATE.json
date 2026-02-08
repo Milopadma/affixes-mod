@@ -1,0 +1,79 @@
+{
+  "TranslationProperties": {
+    "Name": "Mythic Debug Armor O Chest Of Damage Enhancement",
+    "Description": "server.tooltip.generated.affix.debug_armor_o_chest_of_damage_enhancement_affix_mythic_plate"
+  },
+  "Quality": "Debug",
+  "ItemLevel": 40,
+  "PlayerAnimationsId": "Block",
+  "Categories": [
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Armor_Steel_Chest.png",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.5,
+    "Translation": [
+      0,
+      -14.4
+    ]
+  },
+  "Model": "Items/Armors/Steel/Chest.blockymodel",
+  "Texture": "Items/Armors/Steel/Chest_default.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "DamageEnhancement": {
+      "Physical": [
+        {
+          "Amount": 1.0,
+          "CalculationType": "Multiplicative"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.1,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 26,
+          "CalculationType": "Additive"
+        }
+      ]
+    }
+  },
+  "MaxDurability": 150,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Steel"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Items_Chest"
+}

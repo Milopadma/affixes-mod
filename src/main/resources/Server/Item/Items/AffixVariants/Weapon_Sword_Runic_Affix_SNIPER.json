@@ -1,0 +1,12 @@
+{
+  "Parent": "Template_Weapon_Sword",
+  "TranslationProperties": {
+    "Name": "Sniper Runic Sword",
+    "Description": "server.tooltip.generated.affix.weapon_sword_runic_affix_sniper"
+  },
+  "Model": "Items/Weapons/Sword/Runic.blockymodel",
+  "Texture": "Items/Weapons/Sword/Runic_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Sword_Runic.png",
+  "Quality": "Common",
+  "ItemLevel": 30
+}

@@ -1,0 +1,57 @@
+{
+  "TranslationProperties": {
+    "Name": "Fragile Head Steel",
+    "Description": "server.tooltip.generated.affix.armor_steel_head_affix_fragile"
+  },
+  "Parent": "Armor_Iron_Head",
+  "Recipe": {
+    "Input": [],
+    "BenchRequirement": []
+  },
+  "Icon": "Icons/ItemsGenerated/Armor_Steel_Head.png",
+  "Model": "Items/Armors/Steel/Head.blockymodel",
+  "Texture": "Items/Armors/Steel/Head_default.png",
+  "Armor": {
+    "ArmorSlot": "Head",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "EarAccessory",
+      "Ear",
+      "Haircut",
+      "HeadAccessory"
+    ],
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Multiplicative"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 9,
+          "CalculationType": "Additive"
+        }
+      ]
+    }
+  },
+  "MaxDurability": 150,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Steel"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Quality": "Uncommon"
+}

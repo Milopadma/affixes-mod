@@ -1,0 +1,20 @@
+{
+  "TranslationProperties": {
+    "Name": "Piercing Praetorian NPC Longsword",
+    "Description": "server.tooltip.generated.affix.weapon_longsword_praetorian_npc_affix_piercing"
+  },
+  "Parent": "Weapon_Longsword_Praetorian",
+  "PlayerAnimationsId": "Sword",
+  "Utility": {
+    "Compatible": true
+  },
+  "Quality": "Developer",
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ],
+    "Family": [
+      "Longsword"
+    ]
+  }
+}

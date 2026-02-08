@@ -1,0 +1,14 @@
+{
+  "TranslationProperties": {
+    "Name": "Delver's Scraper Bark",
+    "Description": "server.tooltip.generated.affix.tool_bark_scraper_affix_delvers"
+  },
+  "Parent": "Tool_Hatchet_Crude",
+  "Icon": "Icons/ItemsGenerated/Tool_Bark_Scraper.png",
+  "Model": "Items/Tools/Bark_Scraper.blockymodel",
+  "Texture": "Items/Tools/Hatchet/Crude_Texture.png",
+  "Recipe": {
+    "KnowledgeRequired": false,
+    "Input": []
+  }
+}
