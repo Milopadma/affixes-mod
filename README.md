@@ -306,6 +306,21 @@ git push origin v1.0.0
 
 GitHub Actions will automatically build and create a release with your plugin JAR.
 
+### Preparing a CurseForge Upload
+
+Use the dedicated staging task:
+
+```bash
+./gradlew prepareCurseForgeRelease
+```
+
+This creates `build/curseforge/` with:
+
+- `ExamplePlugin-<version>-all.jar` (upload this file)
+- `manifest.json`
+- `README.md`
+- `CURSEFORGE_NOTES.md` (starter changelog/checklist text)
+
 ---
 
 ## Best Practices
