@@ -8,6 +8,7 @@ from typing import Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 VAR_DIR = ROOT / "src/main/resources/Server/Item/Items/AffixVariants"
+INTERACTION_DIR = ROOT / "src/main/resources/Server/Item/Interactions/Affix/Pickaxe"
 LANG_FILES = [
     ROOT / "src/main/resources/Server/Languages/en-US/affix_tooltips.lang",
     ROOT / "src/main/resources/Server/Languages/en-US/server.lang",
@@ -116,6 +117,10 @@ WEAPON_FAMILY_STAMINA_VARS = {
     "crossbow": ["Guard_Start_StaminaCost"],
     "shield": ["Guard_Start_StaminaCost"],
 }
+
+
+def clamp(value: float, minimum: float, maximum: float) -> float:
+    return max(minimum, min(maximum, value))
 
 
 def pct(mult: float) -> str:
@@ -315,6 +320,34 @@ def inject_bow_dash_override(data: dict, base_id: str, affix: str) -> None:
     data["Interactions"] = interactions
 
 
+def normalize_pickaxe_primary_interaction(
+    data: dict, base_id: str, mining_multiplier: float
+) -> None:
+    if not base_id.startswith("Tool_Pickaxe_"):
+        return
+
+    swing_speed = clamp(float(mining_multiplier), 0.25, 4.0)
+    base_cooldown = 0.25
+    cooldown = round(clamp(base_cooldown / swing_speed, 0.05, 0.75), 3)
+
+    interactions = dict(data.get("Interactions") or {})
+    interactions["Primary"] = {
+        "Cooldown": {
+            "Id": "Pickaxe_Mining",
+            "Cooldown": cooldown,
+        },
+        "Interactions": ["Pickaxe_Attack"],
+    }
+    data["Interactions"] = interactions
+
+
+def normalize_pickaxe_interaction_vars(data: dict, base_id: str) -> None:
+    if not base_id.startswith("Tool_Pickaxe_"):
+        return
+    interaction_vars = data.setdefault("InteractionVars", {})
+    interaction_vars.pop("Pickaxe_Mine", None)
+
+
 def resolve_assets_zip() -> Path:
     env_path = os.getenv("HYTALE_ASSETS_ZIP")
     if env_path:
@@ -416,6 +449,11 @@ def main() -> None:
                 inject_bow_dash_override(data, base_id, affix)
                 if base_id.startswith("Weapon_Daggers_"):
                     inject_daggers_stamina_overrides(data, stamina_multiplier)
+            elif target == "tool":
+                normalize_pickaxe_primary_interaction(
+                    data, base_id, AFFIX[affix][3]
+                )
+                normalize_pickaxe_interaction_vars(data, base_id)
 
             variant_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
@@ -426,6 +464,10 @@ def main() -> None:
     text = "\n".join(f"{k} = {entries[k]}" for k in sorted(entries)) + "\n"
     for path in LANG_FILES:
         path.write_text(text, encoding="utf-8")
+
+    INTERACTION_DIR.mkdir(parents=True, exist_ok=True)
+    for path in INTERACTION_DIR.glob("Affix_Pickaxe_*.json"):
+        path.unlink()
 
     print(f"Generated {len(entries)} lang entries")
     print(f"Variants total: {len(list(VAR_DIR.glob('*.json')))}")

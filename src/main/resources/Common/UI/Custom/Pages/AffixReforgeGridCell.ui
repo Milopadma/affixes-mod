@@ -1,0 +1,73 @@
+Button #Button {
+  Anchor: (Width: 398, Height: 124);
+  Padding: (Full: 8);
+  LayoutMode: Top;
+  Style: (
+    Hovered: (
+      Background: #000000(0.2),
+    )
+  );
+
+  Group #Header {
+    LayoutMode: Left;
+    Anchor: (Height: 52);
+
+    Group #IconFrame {
+      Anchor: (Width: 44, Height: 44);
+      Padding: (Full: 3);
+
+      ItemSlot #Icon {
+        Anchor: (Full: 0);
+        ShowQualityBackground: true;
+        ShowQuantity: false;
+      }
+    }
+
+    Group #TextStack {
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      Label #Name {
+        FlexWeight: 1;
+        Padding: (Left: 8, Top: 4);
+        Style: (
+          RenderBold: true,
+          FontSize: 14
+        );
+      }
+
+      Label #Cost {
+        Padding: (Left: 8, Top: 1);
+        Style: (
+          FontSize: 12,
+          TextColor: #C9A050
+        );
+      }
+    }
+  }
+
+  Label #Buff {
+    Padding: (Top: 4);
+    Style: (
+      FontSize: 12,
+      TextColor: #6FD08A
+    );
+  }
+
+  Label #Debuff {
+    Padding: (Top: 1);
+    Style: (
+      FontSize: 12,
+      TextColor: #E07A7A
+    );
+  }
+
+  Label #Description {
+    FlexWeight: 1;
+    Padding: (Top: 1);
+    Style: (
+      FontSize: 12,
+      TextColor: #B8B8B8
+    );
+  }
+}

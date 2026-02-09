@@ -122,7 +122,15 @@
     "Compatible": true
   },
   "Interactions": {
-    "Primary": "Pickaxe_Attack"
+    "Primary": {
+      "Cooldown": {
+        "Id": "Pickaxe_Mining",
+        "Cooldown": 0.071
+      },
+      "Interactions": [
+        "Pickaxe_Attack"
+      ]
+    }
   },
   "InteractionVars": {
     "Block_Hit_Camera_Effects": {

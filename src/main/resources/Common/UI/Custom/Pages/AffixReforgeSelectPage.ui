@@ -1,0 +1,35 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {}
+
+$C.@Container {
+  Anchor: (Width: 840, Height: 620);
+
+  #Title {
+    Group {
+      $C.@Title {
+        @Text = "Reforge Selection";
+      }
+    }
+  }
+
+  #Content {
+    LayoutMode: Top;
+
+    Label #Hint {
+      Anchor: (Bottom: 10);
+      Style: (
+        FontSize: 16,
+        TextColor: #B8B8B8
+      );
+    }
+
+    Group #ItemRows {
+      Anchor: (Height: 520);
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    }
+  }
+}
+
+$C.@BackButton {}

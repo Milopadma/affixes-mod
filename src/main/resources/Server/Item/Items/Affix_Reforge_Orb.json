@@ -1,0 +1,37 @@
+{
+  "Parent": "Ingredient_Ice_Essence",
+  "TranslationProperties": {
+    "Name": "Reforge Orb",
+    "Description": "server.item.affix.reforge_orb.description"
+  },
+  "Interactions": {
+    "Primary": {
+      "RequireNewClick": true,
+      "Interactions": [
+        {
+          "Type": "OpenCustomUI",
+          "Page": {
+            "Id": "AffixReforge"
+          }
+        }
+      ]
+    },
+    "Secondary": {
+      "RequireNewClick": true,
+      "Interactions": [
+        {
+          "Type": "OpenCustomUI",
+          "Page": {
+            "Id": "AffixReforge"
+          }
+        }
+      ]
+    }
+  },
+  "Utility": {
+    "Usable": true,
+    "Compatible": true
+  },
+  "MaxStack": 1,
+  "Quality": "Uncommon"
+}

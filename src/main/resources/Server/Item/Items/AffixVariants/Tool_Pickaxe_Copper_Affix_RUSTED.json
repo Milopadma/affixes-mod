@@ -107,5 +107,17 @@
       }
     ]
   },
-  "MaxDurability": 200
+  "MaxDurability": 200,
+  "Interactions": {
+    "Primary": {
+      "Cooldown": {
+        "Id": "Pickaxe_Mining",
+        "Cooldown": 0.75
+      },
+      "Interactions": [
+        "Pickaxe_Attack"
+      ]
+    }
+  },
+  "InteractionVars": {}
 }

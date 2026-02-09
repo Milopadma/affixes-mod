@@ -1,0 +1,9 @@
+Group {
+  Anchor: (Height: 134);
+  LayoutMode: Left;
+  Padding: (Left: 2, Right: 2, Top: 4, Bottom: 4);
+
+  Group #Columns {
+    LayoutMode: Left;
+  }
+}

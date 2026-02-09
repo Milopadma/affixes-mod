@@ -85,5 +85,17 @@
     ]
   },
   "MaxDurability": 450,
-  "Quality": "Epic"
+  "Quality": "Epic",
+  "Interactions": {
+    "Primary": {
+      "Cooldown": {
+        "Id": "Pickaxe_Mining",
+        "Cooldown": 0.071
+      },
+      "Interactions": [
+        "Pickaxe_Attack"
+      ]
+    }
+  },
+  "InteractionVars": {}
 }
