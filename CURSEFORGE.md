@@ -12,7 +12,7 @@ Staged output directory:
 
 ## Files to Upload
 
-- Primary file: `ExamplePlugin-<version>-all.jar`
+- Primary file: `AffixPlugin-<version>-all.jar`
 - Optional attachments/reference: `manifest.json`, `README.md`
 - Changelog template: `CURSEFORGE_NOTES.md`
 
@@ -29,7 +29,7 @@ Staged output directory:
 ## Pre-Upload Validation
 
 1. Run: `./gradlew clean prepareCurseForgeRelease`
-2. Confirm file exists: `build/curseforge/ExamplePlugin-<version>-all.jar`
+2. Confirm file exists: `build/curseforge/AffixPlugin-<version>-all.jar`
 3. Confirm `src/main/resources/manifest.json` has correct:
    - `Name`
    - `Main`
